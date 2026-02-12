@@ -1,0 +1,352 @@
+/* Page layout overhaul (keeps existing background) */
+:root { --accent:#ff6080; --muted:#ffd7e3; }
+body { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; font-family: Poppins, Inter, system-ui, sans-serif; color:#2b2b2b; }
+/* original container/card removed to keep background only */
+
+/* Redesigned layout and Yes button */
+.container { max-width:900px; width:100%; padding:18px 12px; background:transparent; border-radius:0; box-shadow:none; display:flex; flex-direction:column; gap:20px; align-items:center; text-align:center; }
+.hero { padding:6px 12px; }
+.hero h1 { margin:0 0 8px 0; font-size:44px; color:var(--accent); }
+.hero p { color:#5a5a5a; font-size:16px; margin-bottom:22px; }
+
+                /* From Uiverse.io by dexter-st */
+                .btn-container {
+                    --btn-color: #7de58a; /* green */
+                    --corner-color: #0002;
+                    --corner-dist: 24px;
+                    --corner-multiplier: 1.5;
+                    --timing-function: cubic-bezier(0, 0, 0, 2.5);
+                    --duration: 250ms;
+
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+
+                .btn {
+                    position: relative;
+                    min-width: 160px;
+                    min-height: calc(var(--corner-dist) * 2);
+                    border-radius: 16px;
+                    border: none;
+                    padding: 0.6em 1.6em; /* increased padding */
+
+                    background: linear-gradient(#fff2, #0001), var(--btn-color);
+                    box-shadow:
+                        1px 1px 2px -1px #fff inset,
+                        0 2px 1px #00000010,
+                        0 4px 2px #00000010,
+                        0 8px 4px #00000010,
+                        0 16px 8px #00000010,
+                        0 32px 16px #00000010;
+
+                    transition:
+                        transform var(--duration) var(--timing-function),
+                        filter var(--duration) var(--timing-function);
+                    -webkit-transition:
+                        transform var(--duration) var(--timing-function),
+                        -webkit-filter var(--duration) var(--timing-function);
+
+                    cursor: pointer;
+                }
+
+                .btn-drawer {
+                    position: absolute;
+                    display: flex;
+                    justify-content: center;
+
+                    min-height: 32px;
+                    border-radius: 16px;
+                    border: none;
+                    padding: 0.25em 1em;
+                    font-size: 0.8em;
+                    font-weight: 600;
+                    font-family: "Poppins", monospace;
+                    color: #0009;
+
+                    background: linear-gradient(#fff2, #0001), var(--btn-color);
+                    background-color: #fbff13;
+                    opacity: 0;
+
+                    transition:
+                        transform calc(0.5 * var(--duration)) ease,
+                        filter var(--duration) var(--timing-function),
+                        opacity calc(0.5 * var(--duration)) ease;
+                    -webkit-transition:
+                        transform calc(0.5 * var(--duration)) ease,
+                        -webkit-filter var(--duration) var(--timing-function),
+                        opacity calc(0.5 * var(--duration)) ease;
+                    filter: blur(2px);
+                    -webkit-filter: blur(2px);
+                }
+
+                .transition-top {
+                    top: 0;
+                    left: 0;
+                    border-radius: 12px 12px 0 0;
+                    align-items: start;
+                }
+                .transition-bottom {
+                    bottom: 0;
+                    right: 0;
+                    border-radius: 0 0 12px 12px;
+                    align-items: end;
+                }
+
+                .btn-text {
+                    display: inline-block;
+
+                    font-size: 1.25em;
+                    font-family: "Syne", "Poppins", "Inter", sans-serif;
+                    font-weight: 600;
+                    color: #ffffff; /* changed from dark to white */
+
+                    filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006);
+                    -webkit-filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006);
+
+                    transition: transform var(--duration) var(--timing-function), filter var(--duration) var(--timing-function), color var(--duration) var(--timing-function);
+                    -webkit-transition: transform var(--duration) var(--timing-function), -webkit-filter var(--duration) var(--timing-function), color var(--duration) var(--timing-function);
+                }
+
+                .btn-corner {
+                    position: absolute;
+                    width: 32px;
+
+                    fill: none;
+                    stroke: var(--corner-color);
+
+                    transition:
+                        transform var(--duration) var(--timing-function),
+                        filter var(--duration) var(--timing-function);
+                    -webkit-transition:
+                        transform var(--duration) var(--timing-function),
+                        -webkit-filter var(--duration) var(--timing-function);
+                }
+
+                .btn-corner:nth-of-type(1) {
+                    top: 0;
+                    left: 0;
+                    transform: translate(
+                            calc(-1 * var(--corner-dist)),
+                            calc(-1 * var(--corner-dist))
+                        )
+                        rotate(90deg);
+                }
+                .btn-corner:nth-of-type(2) {
+                    top: 0;
+                    right: 0;
+                    transform: translate(var(--corner-dist), calc(-1 * var(--corner-dist)))
+                        rotate(180deg);
+                }
+                .btn-corner:nth-of-type(3) {
+                    bottom: 0;
+                    right: 0;
+                    transform: translate(var(--corner-dist), var(--corner-dist)) rotate(-90deg);
+                }
+                .btn-corner:nth-of-type(4) {
+                    bottom: 0;
+                    left: 0;
+                    transform: translate(calc(-1 * var(--corner-dist)), var(--corner-dist))
+                        rotate(0deg);
+                }
+
+                .btn-container:has(.btn:hover),
+                .btn-container:has(.btn:focus-visible) {
+                    .btn {
+                        transform: scale(1.05);
+                        filter: drop-shadow(0 16px 16px #0002);
+                        -webkit-filter: drop-shadow(0 16px 16px #0002);
+                    }
+                    .transition-top {
+                        transform: translateY(-24px) rotateZ(4deg);
+                        filter: blur(0px);
+                        -webkit-filter: blur(0px);
+                        animation: hue-anim 3s infinite linear;
+                        -webkit-animation: hue-anim 3s infinite linear;
+                        opacity: 1;
+                    }
+                    .transition-bottom {
+                        transform: translateY(24px) rotateZ(4deg);
+                        filter: blur(0px);
+                        -webkit-filter: blur(0px);
+                        animation: hue-anim 3s infinite linear;
+                        -webkit-animation: hue-anim 3s infinite linear;
+                        opacity: 1;
+                    }
+                    .btn-text {
+                        filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006)
+                            drop-shadow(0px 6px 2px #0003);
+                        -webkit-filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006)
+                            drop-shadow(0px 6px 2px #0003);
+                        transform: scale(1.05);
+                        color: #0008;
+                    }
+
+                    --corner-color: #0004;
+                    .btn-corner:first-of-type {
+                        transform: translate(
+                                calc(-1 * var(--corner-multiplier) * var(--corner-dist)),
+                                calc(-1 * var(--corner-multiplier) * var(--corner-dist))
+                            )
+                            rotate(90deg);
+                        filter: drop-shadow(-10px 10px 1px var(--corner-color))
+                            drop-shadow(-20px 20px 2px var(--corner-color));
+                        -webkit-filter: drop-shadow(-10px 10px 1px var(--corner-color))
+                            drop-shadow(-20px 20px 2px var(--corner-color));
+                    }
+                    .btn-corner:nth-of-type(2) {
+                        transform: translate(
+                                calc(var(--corner-multiplier) * var(--corner-dist)),
+                                calc(-1 * var(--corner-multiplier) * var(--corner-dist))
+                            )
+                            rotate(180deg);
+                        filter: drop-shadow(-10px 10px 1px var(--corner-color))
+                            drop-shadow(-20px 20px 2px var(--corner-color));
+                        -webkit-filter: drop-shadow(-10px 10px 1px var(--corner-color))
+                            drop-shadow(-20px 20px 2px var(--corner-color));
+                    }
+                    @-moz-document url-prefix() {
+                        .btn-corner:nth-of-type(2) {
+                            filter: drop-shadow(10px -10px 1px var(--corner-color))
+                                drop-shadow(20px -20px 2px var(--corner-color));
+                        }
+                    }
+                    .btn-corner:nth-of-type(3) {
+                        transform: translate(
+                                calc(var(--corner-multiplier) * var(--corner-dist)),
+                                calc(var(--corner-multiplier) * var(--corner-dist))
+                            )
+                            rotate(-90deg);
+                        filter: drop-shadow(-10px 10px 1px var(--corner-color))
+                            drop-shadow(-20px 20px 2px var(--corner-color));
+                        -webkit-filter: drop-shadow(-10px 10px 1px var(--corner-color))
+                            drop-shadow(-20px 20px 2px var(--corner-color));
+                    }
+                    .btn-corner:nth-of-type(4) {
+                        transform: translate(
+                                calc(-1 * var(--corner-multiplier) * var(--corner-dist)),
+                                calc(var(--corner-multiplier) * var(--corner-dist))
+                            )
+                            rotate(0deg);
+                        filter: drop-shadow(-10px 10px 1px var(--corner-color))
+                            drop-shadow(-20px 20px 2px var(--corner-color));
+                        -webkit-filter: drop-shadow(-10px 10px 1px var(--corner-color))
+                            drop-shadow(-20px 20px 2px var(--corner-color));
+                    }
+                }
+
+                .btn-container:has(.btn:active) {
+                    .btn {
+                        transform: scale(0.95);
+                        filter: drop-shadow(0 10px 4px #0002);
+                        -webkit-filter: drop-shadow(0 10px 4px #0002);
+                    }
+                    .transition-top,
+                    .transition-bottom {
+                        transform: translateY(0px) scale(0.5);
+                    }
+                    .btn-text {
+                        filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006)
+                            drop-shadow(0px 6px 2px #0003);
+                        -webkit-filter: drop-shadow(0 1px 0 #fff6) drop-shadow(0 -1px 0 #0006)
+                            drop-shadow(0px 6px 2px #0003);
+                        transform: scale(1);
+                        color: #000a;
+                    }
+                    --corner-color: #0005;
+                    --corner-multiplier: 0.95;
+                    .btn-corner:first-of-type {
+                        transform: translate(
+                                calc(-1 * var(--corner-multiplier) * var(--corner-dist)),
+                                calc(-1 * var(--corner-multiplier) * var(--corner-dist))
+                            )
+                            rotate(90deg);
+                        filter: drop-shadow(-10px 10px 2px var(--corner-color))
+                            drop-shadow(-20px 20px 3px var(--corner-color));
+                        -webkit-filter: drop-shadow(-10px 10px 2px var(--corner-color))
+                            drop-shadow(-20px 20px 3px var(--corner-color));
+                    }
+                    .btn-corner:nth-of-type(2) {
+                        transform: translate(
+                                calc(var(--corner-multiplier) * var(--corner-dist)),
+                                calc(-1 * var(--corner-multiplier) * var(--corner-dist))
+                            )
+                            rotate(180deg);
+                        filter: drop-shadow(-10px 10px 2px var(--corner-color))
+                            drop-shadow(-20px 20px 3px var(--corner-color));
+                        -webkit-filter: drop-shadow(-10px 10px 2px var(--corner-color))
+                            drop-shadow(-20px 20px 3px var(--corner-color));
+                    }
+                    @-moz-document url-prefix() {
+                        .btn-corner:nth-of-type(2) {
+                            filter: drop-shadow(10px -10px 2px var(--corner-color))
+                                drop-shadow(20px -20px 3px var(--corner-color));
+                        }
+                    }
+                    .btn-corner:nth-of-type(3) {
+                        transform: translate(
+                                calc(var(--corner-multiplier) * var(--corner-dist)),
+                                calc(var(--corner-multiplier) * var(--corner-dist))
+                            )
+                            rotate(-90deg);
+                        filter: drop-shadow(-10px 10px 2px var(--corner-color))
+                            drop-shadow(-20px 20px 3px var(--corner-color));
+                        -webkit-filter: drop-shadow(-10px 10px 2px var(--corner-color))
+                            drop-shadow(-20px 20px 3px var(--corner-color));
+                    }
+                    .btn-corner:nth-of-type(4) {
+                        transform: translate(
+                                calc(-1 * var(--corner-multiplier) * var(--corner-dist)),
+                                calc(var(--corner-multiplier) * var(--corner-dist))
+                            )
+                            rotate(0deg);
+                        filter: drop-shadow(-10px 10px 2px var(--corner-color))
+                            drop-shadow(-20px 20px 3px var(--corner-color));
+                        -webkit-filter: drop-shadow(-10px 10px 2px var(--corner-color))
+                            drop-shadow(-20px 20px 3px var(--corner-color));
+                    }
+                }
+
+                @keyframes hue-anim {
+                    0%,
+                    100% {
+                        filter: hue-rotate(0deg);
+                        -webkit-filter: hue-rotate(0deg);
+                    }
+                    50% {
+                        filter: hue-rotate(-70deg);
+                        -webkit-filter: hue-rotate(-70deg);
+                    }
+                }
+                @-webkit-keyframes hue-anim {
+                    0%,
+                    100% {
+                        -webkit-filter: hue-rotate(0deg);
+                    }
+                    50% {
+                        -webkit-filter: hue-rotate(-70deg);
+                    }
+                }
+
+                /* Glitch (No) button scoped - red tones */
+                .glitch-button, .glitch-button::after { padding:14px 60px; font-size:20px; border:none; border-radius:6px; color:white; background-color:transparent; position:relative; }
+                .glitch-button::after { --move1: inset(50% 50% 50% 50%); --move2: inset(31% 0 40% 0); --move3: inset(39% 0 15% 0); --move4: inset(45% 0 40% 0); --move5: inset(45% 0 6% 0); --move6: inset(14% 0 61% 0); clip-path:var(--move1); content:'NO'; position:absolute; top:0; left:0; right:0; bottom:0; display:block; }
+                .glitch-button:hover::after { animation:glitch_4011 1s; text-shadow:10 10px 10px black; animation-timing-function:steps(2,end); text-shadow:-3px -3px 0px #ff7070, 3px 3px 0px #9b0b0b; background-color:transparent; border:3px solid rgb(255,80,80); }
+                .glitch-button:hover { text-shadow:-1px -1px 0px #ff7070, 1px 1px 0px #9b0b0b; }
+                .glitch-button:hover { background-color:transparent; border:1px solid rgb(255,80,80); box-shadow:0px 10px 10px -10px rgb(255,80,80); }
+                @keyframes glitch_4011 { 0%{clip-path:var(--move1);transform:translate(0px,-10px);}10%{clip-path:var(--move2);transform:translate(-10px,10px);}20%{clip-path:var(--move3);transform:translate(10px,0px);}30%{clip-path:var(--move4);transform:translate(-10px,10px);}40%{clip-path:var(--move5);transform:translate(10px,-10px);}50%{clip-path:var(--move6);transform:translate(-10px,10px);}60%{clip-path:var(--move1);transform:translate(10px,-10px);}70%{clip-path:var(--move3);transform:translate(-10px,10px);}80%{clip-path:var(--move2);transform:translate(10px,-10px);}90%{clip-path:var(--move4);transform:translate(-10px,10px);}100%{clip-path:var(--move1);transform:translate(0);} }
+
+                .controls { display:flex; gap:36px; align-items:center; justify-content:center; margin-top:10px; }
+                @media(max-width:880px){ .container{padding:20px;} }
+
+                /* transient grow animation when No is clicked */
+                .btn.grow {
+                    animation: growBtn 380ms cubic-bezier(.2,.9,.2,1);
+                }
+
+                @keyframes growBtn {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.18); }
+                    100% { transform: scale(1); }
+                }

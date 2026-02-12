@@ -1,0 +1,306 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background-color: #f7d1d1;              /* light pink */
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.h1 {
+    text-align: center;
+    color: #ffffff;
+    font-size: 2.1em;
+    margin-bottom: 0;
+    font-family: cursive;
+    margin-top: 200px;
+
+}
+.h2 {
+    text-align: center;
+    color: #000000;
+    font-size: 1.5em;
+    margin-top: 0;
+    font-family: cursive;
+}
+
+.p {
+    text-align: center;
+    color: #000000;
+    font-size: 1.3em;
+    margin-top: 0;
+    font-family: cursive;
+}
+
+
+.button {
+    font-size: 1em;;
+    background-color: #e54cd0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 5px 5px;
+    text-align: center;
+    font-family: cursive;
+}
+.button:hover {
+  background-color:#d03bb8;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 4px;            /* space between dots */
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #000;
+  border-radius: 50%;
+  animation: dotPulse 1s infinite ease-in-out;
+}
+
+/* appear one after another */
+.dot:nth-child(1) {
+  animation-delay: 0s;
+}
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotPulse {
+  0%, 20% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  30%, 70% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  80%, 100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.gif_container {
+    width: 300px;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-bottom: 0px;
+}
+
+/* Cards from Uiverse (used on 1stReason.html) */
+.cards-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+.card {
+    width: 190px;
+    height: 120px;
+    padding: 0.5rem;
+    background: rgba(198, 198, 198, 0.34);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    border-bottom: 3px solid rgba(255, 255, 255, 0.440);
+    border-left: 2px  rgba(255, 255, 255, 0.545) outset;
+    box-shadow: -40px 50px 30px rgba(0, 0, 0, 0.280);
+    transform: skewX(10deg);
+    transition: .4s;
+    overflow: hidden;
+    color: white;
+}
+
+.card:hover {
+    height: 254px;
+    transform: skew(0deg);
+}
+
+.align {
+    padding: 1rem;
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    align-self: flex-start;
+}
+
+.badge {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #000000;
+    box-shadow: -5px 5px 5px rgba(0, 0, 0, 0.280);
+}
+
+.card h1 {
+    text-align: center;
+    margin: 1.3rem;
+    color: rgb(255, 255, 255);
+    text-shadow: -10px 5px 10px rgba(0, 0, 0, 0.573);
+}
+
+.card p {
+    padding: 0 0.8rem 1rem 0.8rem;
+    font-size: 0.85rem;
+    color: #000000;
+    margin-top: 0;
+    font-family: cursive;
+}
+
+/* 3D File Icon Animation */
+.file-animation-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.file-animation-container:hover .work-4 {
+    transform: rotateX(-20deg);
+}
+
+.file-animation-container:hover .work-3 {
+    transform: rotateX(-30deg);
+}
+
+.file-animation-container:hover .work-2 {
+    transform: rotateX(-38deg);
+}
+
+.file-animation-container:hover .work-1 {
+    transform: rotateX(-46deg) translateY(1px);
+    box-shadow: inset 0 20px 40px #fbbf24, inset 0 -20px 40px #d97706;
+}
+
+.file-animation-container:hover .work-5 {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.file {
+    position: relative;
+    width: 240px;
+    height: 160px;
+    cursor: pointer;
+    transform-origin: bottom;
+    perspective: 1500px;
+    z-index: 50;
+}
+
+.work-5 {
+    background-color: #b45309;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px 16px 16px 0;
+    transform-origin: top;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.work-5::after {
+    position: absolute;
+    content: '';
+    bottom: 99%;
+    left: 0;
+    width: 80px;
+    height: 16px;
+    background-color: #b45309;
+    border-radius: 16px 16px 0 0;
+}
+
+.work-5::before {
+    position: absolute;
+    content: '';
+    top: -15px;
+    left: 75.5px;
+    width: 16px;
+    height: 16px;
+    background-color: #b45309;
+    clip-path: polygon(0 35%, 0% 100%, 50% 100%);
+}
+
+.work-4 {
+    position: absolute;
+    inset: 4px;
+    background-color: #9ca3af;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    transform-origin: bottom;
+    user-select: none;
+}
+
+.work-3 {
+    position: absolute;
+    inset: 4px;
+    background-color: #d4d4d8;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    transform-origin: bottom;
+}
+
+.work-2 {
+    position: absolute;
+    inset: 4px;
+    background-color: #e4e4e7;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    transform-origin: bottom;
+}
+
+.work-1 {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(to top, #f59e0b, #fcd34d);
+    width: 100%;
+    height: 156px;
+    border-radius: 16px 16px 16px 0;
+    transition: all 0.3s ease;
+    transform-origin: bottom;
+    display: flex;
+    align-items: flex-end;
+}
+
+.work-1::after {
+    position: absolute;
+    content: '';
+    bottom: 99%;
+    right: 0;
+    width: 146px;
+    height: 16px;
+    background-color: #fcd34d;
+    border-radius: 16px 16px 0 0;
+}
+
+.work-1::before {
+    position: absolute;
+    content: '';
+    top: -10px;
+    right: 142px;
+    width: 12px;
+    height: 12px;
+    background-color: #fcd34d;
+    clip-path: polygon(100% 14%, 50% 100%, 100% 100%);
+}
+
+.file-hover-text {
+    font-size: 1.875rem;
+    padding-top: 16px;
+    opacity: 0.2;
+}
+
